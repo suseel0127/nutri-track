@@ -1,0 +1,81 @@
+# NutriTrack recipe estimates for Indian dishes
+#
+# These dishes are not in the USDA SR Legacy dataset, so their values are
+# CALCULATED from USDA ingredients. They are approximate (data_quality = RECIPE_ESTIMATE).
+#
+# How the calculation works (see GenerateFoodData.java):
+#   1. Add up the calories, protein, fat and carbohydrates of every ingredient
+#      (ingredient values per 100 g x grams used / 100).
+#   2. Divide by the cooked yield (final weight of the dish, including water
+#      absorbed or lost during cooking) and multiply by 100.
+#   The result is the value per 100 g of the cooked dish.
+#
+# Ingredients are written as  usda_fdc_id:grams  or  R:RECIPE_CODE:grams (another recipe).
+# The optional "retain" column is used when part of an ingredient is thrown away
+# (for paneer, the whey is drained, so most lactose is lost). When retain is used,
+# calories are calculated from the kept macronutrients (4/9/4 kcal per gram).
+# Yields and serving sizes are typical home-cooking estimates.
+#
+# code | name | category | preparation | yield_g | ingredients | retain | aliases (name:language) | servings (unit:grams:description)
+#
+# Common USDA ingredient ids used:
+#   169758 parboiled rice (dry)   169756 raw white rice      169757 cooked white rice
+#   174259 urad / black gram      174256 moong / green gram  172436 toor / pigeon pea
+#   174284 masoor / red lentil    173756 chickpeas (raw)     175193 rajma / kidney beans (raw)
+#   168893 whole wheat flour      168933 semolina (rava)     168943 jowar (sorghum) flour
+#   171025 sunflower oil          171314 ghee                173410 butter
+#   170000 onion  170457 tomato   170026 potato (raw)        170497 green chilli
+#   169230 garlic 169231 ginger   173468 salt                172231 turmeric
+#   170923 cumin  170922 coriander seed  171319 chilli powder  170929 mustard seed
+#   167763 tamarind  167747 lemon juice  170169 coconut      172430 peanuts
+#   171265 whole milk  171284 curd (whole milk yogurt)  170857 light cream
+#   171052 chicken (raw)  175176 tilapia fish (raw)  172479 lamb (raw)  173424 boiled egg
+#   171287 egg (raw)  169655 sugar  173227 black tea  174275 defatted soy flour
+
+IDLI|Idli|Indian - Breakfast|Steamed|375|169758:100;174259:50;173468:2||Idly:English;Iddli:English|piece:40:1 medium idli
+DOSA|Plain Dosa|Indian - Breakfast|Pan cooked|300|169758:100;174259:33;171025:10;173468:2||Dosai:English;Dosa:English;Attu:Telugu|piece:85:1 medium plain dosa
+MASALA_DOSA|Masala Dosa|Indian - Breakfast|Pan cooked|480|169758:100;174259:33;171025:20;170026:150;170000:30;173468:3;172231:1||Masala dosai:English|piece:150:1 masala dosa
+PESARATTU|Pesarattu (Moong Dal Dosa)|Indian - Breakfast|Pan cooked|260|174256:100;169756:15;170000:20;170497:5;171025:10;173468:2||Pesarattu:Telugu;Moong dosa:English;Green gram dosa:English|piece:80:1 medium pesarattu
+UPMA|Upma|Indian - Breakfast|Cooked|200|168933:50;171025:8;170000:20;170419:10;173468:1;170929:1||Uppma:Telugu;Rava upma:English;Uppittu:Kannada|cup:180:1 cup (estimate)
+PONGAL|Ven Pongal|Indian - Breakfast|Cooked|300|169756:60;174256:20;171314:10;170162:5;173468:2||Pongal:English;Khara pongal:English|cup:200:1 cup (estimate)
+POHA|Poha|Indian - Breakfast|Cooked|260|169758:100;171025:10;170000:30;172430:10;170026:30;173468:2;167747:5;172231:1||Atukulu:Telugu;Flattened rice:English;Aval:Tamil|cup:160:1 cup (estimate)
+MEDU_VADA|Medu Vada|Indian - Snacks|Deep fried|200|174259:100;171025:20;170000:20;173468:2||Vada:English;Garelu:Telugu;Uddina vade:Kannada|piece:40:1 medium vada
+POORI|Poori|Indian - Breads|Deep fried|160|168893:100;171025:25;173468:1||Puri:English;Pooris:English|piece:25:1 medium poori
+JOWAR_ROTI|Jowar Roti|Indian - Breads|Pan cooked|140|168943:100;173468:1||Jonna rotte:Telugu;Jowar bhakri:Hindi;Sorghum roti:English|piece:40:1 medium roti
+SAMBAR|Sambar|Indian - Curries|Cooked|500|172436:30;170457:50;170000:30;168448:30;169228:30;167763:5;171025:5;173468:3;170922:3;171319:2||Sambhar:English;Pulusu:Telugu|cup:240:1 cup (estimate)
+RASAM|Rasam|Indian - Curries|Cooked|500|170457:100;167763:10;172436:10;171314:5;170923:1;173468:3||Charu:Telugu;Chaaru:Telugu;Saaru:Kannada|cup:240:1 cup (estimate)
+DAL_TADKA|Dal Tadka (Toor Dal)|Indian - Dals|Cooked|400|172436:100;170000:30;170457:50;171314:10;169230:5;173468:4;172231:1;170923:2||Dal:English;Dal fry:English;Arhar dal:Hindi|cup:240:1 cup (estimate)
+TOMATO_PAPPU|Tomato Pappu|Indian - Dals|Cooked|420|172436:100;170457:100;170000:30;171025:8;167763:3;173468:4;172231:1||Tomato dal:English;Tamata pappu:Telugu;Pappu:Telugu|cup:240:1 cup (estimate)
+MOONG_DAL|Moong Dal|Indian - Dals|Cooked|400|174256:100;171314:8;170000:20;170457:30;173468:4;172231:1||Pesara pappu:Telugu;Green gram dal:English|cup:240:1 cup (estimate)
+MASOOR_DAL|Masoor Dal|Indian - Dals|Cooked|400|174284:100;171314:8;170000:20;170457:30;173468:4;172231:1||Red lentil dal:English;Masoor:Hindi|cup:240:1 cup (estimate)
+KHICHDI|Khichdi|Indian - Rice Dishes|Cooked|350|169756:60;174256:40;171314:10;173468:3;172231:1||Kichdi:English;Khichri:Hindi|cup:200:1 cup (estimate)
+CHANA_MASALA|Chana Masala|Indian - Curries|Cooked|400|173756:100;170000:60;170457:80;171025:12;169231:5;169230:5;173468:4;170922:2;171319:2||Chole:Hindi;Chickpea curry:English;Senagala kura:Telugu|cup:240:1 cup (estimate)
+RAJMA|Rajma Curry|Indian - Curries|Cooked|400|175193:100;170000:60;170457:80;171025:12;169231:5;169230:5;173468:4;171319:2||Rajma masala:Hindi;Kidney bean curry:English|cup:240:1 cup (estimate)
+CURD_RICE|Curd Rice|Indian - Rice Dishes|Cooked|255|169757:150;171284:100;170929:1;171025:3;173468:2||Daddojanam:Telugu;Thayir sadam:Tamil;Dahi chawal:Hindi|cup:200:1 cup (estimate)
+LEMON_RICE|Lemon Rice|Indian - Rice Dishes|Cooked|233|169757:200;171025:10;172430:10;167747:10;172231:1;173468:2||Chitranna:Kannada;Nimmakaya pulihora:Telugu|cup:180:1 cup (estimate)
+TAMARIND_RICE|Tamarind Rice (Pulihora)|Indian - Rice Dishes|Cooked|238|169757:200;171025:15;167763:10;172430:10;173468:3;172231:1||Pulihora:Telugu;Puliyogare:Kannada;Puliyodarai:Tamil|cup:180:1 cup (estimate)
+TOMATO_RICE|Tomato Rice|Indian - Rice Dishes|Cooked|290|169757:200;170457:80;170000:30;171025:12;173468:3||Tomato bath:Kannada;Tamata annam:Telugu|cup:180:1 cup (estimate)
+VEG_BIRYANI|Vegetable Biryani|Indian - Rice Dishes|Cooked|520|169756:100;170393:30;170419:30;169961:30;170026:40;170000:40;171025:15;171284:30;173468:4||Veg biryani:English;Biryani:English;Biriyani:English|cup:200:1 cup (estimate)
+CHICKEN_BIRYANI|Chicken Biryani|Indian - Rice Dishes|Cooked|520|169756:100;171052:120;170000:50;171025:15;171284:40;170457:30;173468:4;169231:5;169230:5||Chicken biriyani:English;Kodi biryani:Telugu;Murgh biryani:Hindi|cup:220:1 cup (estimate)
+CHICKEN_CURRY|Chicken Curry|Indian - Curries|Cooked|750|171052:500;170000:150;170457:150;171025:30;169231:15;169230:15;171284:50;173468:8;171319:5;170922:5;172231:2||Kodi kura:Telugu;Murgh curry:Hindi|cup:240:1 cup (estimate)
+MUTTON_CURRY|Mutton Curry|Indian - Curries|Cooked|700|172479:500;170000:150;170457:100;171025:30;171284:50;169231:15;169230:15;173468:8;171319:5||Mamsam kura:Telugu;Gosht curry:Hindi;Lamb curry:English|cup:240:1 cup (estimate)
+FISH_CURRY|Fish Curry|Indian - Curries|Cooked|750|175176:500;170000:100;170457:150;167763:15;171025:30;170169:50;173468:8;171319:5||Chepala pulusu:Telugu;Machli curry:Hindi|cup:240:1 cup (estimate)
+EGG_CURRY|Egg Curry|Indian - Curries|Cooked|500|173424:300;170000:100;170457:150;171025:25;169231:10;169230:10;173468:6||Kodi guddu kura:Telugu;Anda curry:Hindi|cup:240:1 cup (estimate)
+EGG_BHURJI|Egg Bhurji|Indian - Curries|Pan cooked|190|171287:150;170000:30;170457:30;171025:10;173468:2||Anda bhurji:Hindi;Scrambled egg Indian style:English|cup:150:1 cup (estimate)
+PANEER|Paneer|Indian - Dairy|Fresh|180|171265:1000|protein:0.80;fat:0.90;carbs:0.10|Indian cottage cheese:English;Panner:English;Chenna:Hindi|cup:130:1 cup cubes (estimate)
+PANEER_BUTTER_MASALA|Paneer Butter Masala|Indian - Curries|Cooked|450|R:PANEER:200;170457:200;173410:20;170857:40;170000:50;170162:15;173468:4;169655:3||Butter paneer:English;Paneer makhani:Hindi|cup:240:1 cup (estimate)
+PALAK_PANEER|Palak Paneer|Indian - Curries|Cooked|500|168462:300;R:PANEER:200;170000:50;170457:50;171025:15;170857:20;169230:5;173468:4||Spinach paneer:English;Palakura paneer:Telugu|cup:240:1 cup (estimate)
+ALOO_SABZI|Aloo Sabzi (Potato Curry)|Indian - Curries|Cooked|320|170026:300;170000:50;171025:20;173468:4;172231:2||Aloo fry:English;Bangaladumpa kura:Telugu;Potato curry:English|cup:180:1 cup (estimate)
+OKRA_FRY|Bendakaya Fry (Okra Fry)|Indian - Curries|Fried|200|169260:250;170000:30;171025:20;173468:3||Bhindi fry:Hindi;Bendakaya vepudu:Telugu;Ladies finger fry:English|cup:120:1 cup (estimate)
+BRINJAL_CURRY|Vankaya Curry (Brinjal Curry)|Indian - Curries|Cooked|330|169228:300;170000:50;170457:50;171025:20;173468:4||Baingan curry:Hindi;Vankaya kura:Telugu;Eggplant curry:English|cup:200:1 cup (estimate)
+CABBAGE_PORIYAL|Cabbage Poriyal|Indian - Curries|Cooked|300|169975:300;170169:30;171025:10;170929:2;173468:3||Cabbage fry:English;Kosu kura:Telugu;Patta gobi sabzi:Hindi|cup:150:1 cup (estimate)
+MIXED_VEG_CURRY|Mixed Vegetable Curry|Indian - Curries|Cooked|470|170393:80;170419:60;169961:60;170026:80;169986:80;170000:50;170457:60;171025:20;173468:5||Mix veg:English;Kurma:Telugu;Veg kurma:English|cup:240:1 cup (estimate)
+SOYA_CHUNKS_DRY|Soya Chunks (dry)|Indian - Pulses|Dry|100|174275:100||Meal maker:English;Soya badi:Hindi;Nutrela:English|cup:50:1 cup (estimate)
+SOYA_CURRY|Soya Chunks Curry|Indian - Curries|Cooked|250|R:SOYA_CHUNKS_DRY:50;170000:40;170457:50;171025:10;173468:3||Meal maker curry:English;Soya curry:English|cup:200:1 cup (estimate)
+RAITA|Cucumber Raita|Indian - Dairy|Fresh|282|171284:200;168409:80;173468:2||Raita:Hindi;Perugu pachadi:Telugu|cup:200:1 cup (estimate)
+BUTTERMILK|Buttermilk (Chaas)|Indian - Beverages|Fresh|300|171284:100;173468:1||Majjiga:Telugu;Chaas:Hindi;Mor:Tamil|cup:240:1 glass (estimate)
+MASALA_CHAI|Masala Chai (with milk and sugar)|Indian - Beverages|Brewed|200|171265:100;173227:100;169655:10||Tea with milk:English;Chai:Hindi;Tea:English|cup:150:1 cup (estimate)
+COCONUT_CHUTNEY|Coconut Chutney|Indian - Chutneys|Fresh|180|170169:100;173756:15;170497:5;173468:2;171025:3||Kobbari pachadi:Telugu;Nariyal chutney:Hindi|tbsp:15:1 tablespoon (estimate)
+PEANUT_CHUTNEY|Peanut Chutney|Indian - Chutneys|Fresh|180|172430:100;170497:5;167763:5;173468:2;171025:3||Palli chutney:Telugu;Groundnut chutney:English;Shenga chutney:Kannada|tbsp:15:1 tablespoon (estimate)
+RAVA_KESARI|Rava Kesari|Indian - Sweets|Cooked|220|168933:50;169655:60;171314:30||Kesari bath:Kannada;Sooji halwa:Hindi;Sheera:Marathi|cup:150:1 cup (estimate)
+RICE_KHEER|Rice Kheer (Payasam)|Indian - Sweets|Cooked|400|171265:500;169756:30;169655:40||Payasam:English;Paramannam:Telugu;Kheer:Hindi|cup:200:1 cup (estimate)

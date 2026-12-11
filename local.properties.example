@@ -1,0 +1,9 @@
+# Copy this file to local.properties and fill in your own values.
+# local.properties is listed in .gitignore, so it is never shared.
+
+DB_USERNAME=postgres
+DB_PASSWORD=your_postgres_password
+
+# Optional. Free key from https://fdc.nal.usda.gov/api-key-signup
+# Leave empty to use only the local food database.
+USDA_API_KEY=

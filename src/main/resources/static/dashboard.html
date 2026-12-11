@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NutriTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="dashboard.html">NutriTrack</a>
+    <div class="links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add-food.html">Add Food</a>
+        <a href="profile.html">Edit Profile</a>
+        <button type="button" id="logoutButton">Logout</button>
+    </div>
+</nav>
+
+<div class="container">
+    <p id="loading" class="loading">Loading your dashboard...</p>
+    <div id="message" class="hidden"></div>
+
+    <div id="dashboard" class="hidden">
+        <h1>Welcome, <span id="userName"></span>!</h1>
+        <p class="small">Today: <span id="today"></span></p>
+
+        <!-- User information -->
+        <div class="grid">
+            <div class="card">
+                <div class="label">BMI</div>
+                <div class="value" id="bmi"></div>
+                <div id="bmiCategory"></div>
+                <div class="small">General reference only. BMI does not measure body fat.</div>
+            </div>
+            <div class="card">
+                <div class="label">Fitness goal</div>
+                <div class="value" id="goal"></div>
+            </div>
+            <div class="card">
+                <div class="label">Dietary preference</div>
+                <div class="value" id="diet"></div>
+            </div>
+        </div>
+        <div id="calorieWarning" class="hidden"></div>
+
+        <!-- Calories -->
+        <h2>Calories</h2>
+        <div class="card">
+            <div class="grid">
+                <div><div class="label">Daily target</div><div class="value" id="calTarget"></div></div>
+                <div><div class="label">Consumed</div><div class="value" id="calConsumed"></div></div>
+                <div><div class="label">Remaining</div><div class="value" id="calRemaining"></div></div>
+            </div>
+            <div class="progress"><div class="bar" id="calBar"></div></div>
+            <div class="small" id="calPercent"></div>
+        </div>
+
+        <!-- Macronutrients -->
+        <h2>Macronutrients</h2>
+        <div class="grid" id="macroCards"></div>
+
+        <!-- Analysis messages -->
+        <h2>Nutrition analysis</h2>
+        <div class="card">
+            <ul class="messages" id="messages"></ul>
+        </div>
+
+        <!-- Today's food log -->
+        <h2>Today's food log</h2>
+        <div id="logMessage" class="hidden"></div>
+        <p id="emptyLog" class="small hidden">You have not added any food today.</p>
+        <div class="table-wrap">
+            <table id="logTable" class="hidden">
+                <thead>
+                <tr>
+                    <th>Food</th><th>Quantity</th><th>Calories</th><th>Protein</th><th>Fat</th><th>Carbs</th><th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="logBody"></tbody>
+            </table>
+        </div>
+        <a class="btn" href="add-food.html">+ Add Food</a>
+
+        <!-- Recommendations -->
+        <h2>Recommended foods</h2>
+        <p class="small">Optional suggestions based on what you still need today. Values are approximate.</p>
+        <div id="recMessage" class="hidden"></div>
+        <p id="noRecommendations" class="small hidden">No recommendations right now.</p>
+        <div class="grid" id="recommendations"></div>
+    </div>
+</div>
+
+<footer>NutriTrack - targets and food values are estimates, not medical advice.</footer>
+
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
