@@ -1,0 +1,11 @@
+.git
+.gitignore
+target/
+local.properties
+.env
+*.log
+*.zip
+backups/
+screenshots/
+documentation/
+load-testing/

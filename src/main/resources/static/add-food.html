@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Food - NutriTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="dashboard.html">NutriTrack</a>
+    <div class="links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add-food.html">Add Food</a>
+        <a href="profile.html">Edit Profile</a>
+        <button type="button" id="logoutButton">Logout</button>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Add Food</h1>
+    <a href="dashboard.html">&larr; Back to dashboard</a>
+
+    <!-- Search -->
+    <div class="card" style="margin-top: 14px;">
+        <label for="searchInput">Search food</label>
+        <div class="search-box">
+            <input type="text" id="searchInput" maxlength="50" autocomplete="off"
+                   placeholder="Type at least 2 letters, e.g. idli, paneer, chicken, rice">
+            <ul id="suggestions" class="suggestions hidden"></ul>
+        </div>
+        <div class="hint">You can use English, Hindi or Telugu names (for example: brinjal, baingan, vankaya).</div>
+        <button type="button" class="btn btn-light" id="showAllButton">Show all results</button>
+        <button type="button" class="btn btn-light" id="onlineButton">Search more foods online</button>
+        <div id="searchMessage" class="hidden"></div>
+    </div>
+
+    <!-- Full local results (with pages) -->
+    <div id="localResultsBox" class="hidden">
+        <h2>Results in our food database</h2>
+        <ul id="localResults" class="result-list"></ul>
+        <button type="button" class="btn btn-light btn-small" id="prevPage" style="margin-top: 8px;">Previous</button>
+        <button type="button" class="btn btn-light btn-small" id="nextPage" style="margin-top: 8px;">Next</button>
+    </div>
+
+    <!-- Online results -->
+    <div id="onlineResultsBox" class="hidden">
+        <h2>Online results (USDA FoodData Central)</h2>
+        <p class="small">Values per 100 g. Choosing a food saves it to the NutriTrack database for everyone.</p>
+        <ul id="onlineResults" class="result-list"></ul>
+    </div>
+
+    <!-- Selected food -->
+    <div id="foodPanel" class="card hidden">
+        <h2 id="foodName" style="margin-top: 0;"></h2>
+        <p class="small" id="foodInfo"></p>
+        <p class="small" id="foodAliases"></p>
+        <div id="qualityNote" class="message info"></div>
+
+        <h3>Nutrition per 100 g</h3>
+        <table class="nutrition-table">
+            <tr><td>Calories</td><td id="per100Calories"></td></tr>
+            <tr><td>Protein</td><td id="per100Protein"></td></tr>
+            <tr><td>Fat</td><td id="per100Fat"></td></tr>
+            <tr><td>Carbohydrates</td><td id="per100Carbs"></td></tr>
+        </table>
+
+        <div class="form-row">
+            <div>
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" min="0.1" step="any" value="100">
+            </div>
+            <div>
+                <label for="unit">Measurement unit</label>
+                <select id="unit"></select>
+                <div class="hint" id="unitHint"></div>
+            </div>
+        </div>
+
+        <h3>Nutrition for this quantity</h3>
+        <table class="nutrition-table">
+            <tr><td>Weight</td><td id="previewGrams"></td></tr>
+            <tr><td>Calories</td><td id="previewCalories"></td></tr>
+            <tr><td>Protein</td><td id="previewProtein"></td></tr>
+            <tr><td>Fat</td><td id="previewFat"></td></tr>
+            <tr><td>Carbohydrates</td><td id="previewCarbs"></td></tr>
+        </table>
+
+        <button type="button" class="btn" id="addButton">Add Food</button>
+        <div id="addMessage" class="hidden"></div>
+    </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/food-search.js"></script>
+</body>
+</html>

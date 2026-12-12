@@ -1,0 +1,121 @@
+# Common USDA foods: alternative names, and whether the recommendation engine may suggest them.
+# Only ready-to-eat foods are marked "yes" for recommendations (no raw flour, raw dal, oil, etc.).
+#
+# usda_fdc_id | aliases (name:language) | recommend (yes/no) | diet override (optional)
+#
+# The diet override is only used where the automatic rule (based on USDA category)
+# would mark a simple plain food as UNKNOWN.
+
+169757|Rice:English;Cooked rice:English;Steamed rice:English;Annam:Telugu;Chawal:Hindi;Bhat:Hindi|yes|
+169704|Brown rice:English;Cooked brown rice:English|yes|
+169756|Raw rice:English;Biyyam:Telugu|no|
+171844|Chapati:English;Chapathi:English;Roti:English;Phulka:English;Chapati:Telugu|yes|VEGAN
+174076|Paratha:English;Parotta:English|no|
+171845|Naan:English|no|
+173944|Banana:English;Arati pandu:Telugu;Kela:Hindi|yes|
+171287|Egg:English;Raw egg:English;Anda:Hindi;Kodi guddu:Telugu|no|
+173424|Boiled egg:English;Hard boiled egg:English;Ubikinchina guddu:Telugu|yes|
+173423|Fried egg:English;Egg fry:English|no|
+172185|Omelette:English;Omelet:English|yes|
+172183|Egg white:English|no|
+171265|Milk:English;Doodh:Hindi;Palu:Telugu|yes|
+171267|Toned milk:English;Low fat milk:English|yes|
+171269|Skimmed milk:English;Skim milk:English|yes|
+171284|Curd:English;Yogurt:English;Dahi:Hindi;Perugu:Telugu|yes|
+172182|Cottage cheese:English|yes|
+171477|Chicken:English;Chicken breast:English;Kodi:Telugu;Murgh:Hindi|yes|
+171077|Raw chicken breast:English|no|
+175177|Fish:English;Chepa:Telugu;Machli:Hindi|yes|
+175168|Salmon:English|yes|
+175120|Mackerel:English;Bangda:Hindi;Kanagurta:Telugu|yes|
+171971|Prawns:English;Shrimp:English;Royyalu:Telugu;Jhinga:Hindi|yes|
+172480|Mutton:English;Lamb:English|yes|
+173757|Chickpeas:English;Chana:Hindi;Kabuli chana:Hindi;Senagalu:Telugu|yes|
+173756|Bengal gram raw:English;Raw chickpeas:English|no|
+173740|Rajma boiled:English;Kidney beans:English|yes|
+172437|Toor dal boiled:English;Pigeon pea:English;Kandi pappu:Telugu;Arhar dal:Hindi|yes|
+172436|Toor dal:English;Toor dal raw:English|no|
+174257|Moong dal boiled:English;Green gram:English;Pesalu:Telugu|yes|
+174256|Moong dal:English;Green gram raw:English|no|
+172427|Urad dal boiled:English;Black gram:English;Minumulu:Telugu|yes|
+174259|Urad dal:English;Urad dal raw:English|no|
+172421|Masoor dal boiled:English;Lentils:English|yes|
+174284|Masoor dal:English;Red lentils:English|no|
+174288|Besan:English;Gram flour:English;Senaga pindi:Telugu|no|
+168893|Atta:Hindi;Wheat flour:English;Godhuma pindi:Telugu|no|
+168894|Maida:Hindi;All purpose flour:English|no|
+168933|Rava:English;Sooji:Hindi;Semolina:English;Bombay rava:English|no|
+169714|Rice flour:English;Biyyam pindi:Telugu|no|
+168943|Jowar flour:English;Jonna pindi:Telugu|no|
+169702|Millet:English|no|
+173904|Oats:English|yes|
+173905|Oatmeal:English;Oats porridge:English|yes|
+168917|Quinoa:English|yes|
+174275|Soy flour:English|no|
+172475|Tofu:English|yes|
+170567|Almonds:English;Badam:Hindi|yes|
+170162|Cashew:English;Kaju:Hindi;Jeedipappu:Telugu|yes|
+170187|Walnuts:English;Akhrot:Hindi|yes|
+172430|Peanuts:English;Groundnuts:English;Verusenagalu:Telugu;Moongphali:Hindi|yes|
+173806|Roasted peanuts:English|yes|
+170150|Sesame seeds:English;Til:Hindi;Nuvvulu:Telugu|no|
+169414|Flaxseed:English;Alsi:Hindi|no|
+170169|Coconut:English;Kobbari:Telugu;Nariyal:Hindi|no|
+170174|Coconut water:English;Kobbari neellu:Telugu|yes|
+171314|Ghee:English;Neyyi:Telugu|no|
+173410|Butter:English|no|
+171025|Sunflower oil:English|no|
+171410|Groundnut oil:English;Peanut oil:English|no|
+172337|Mustard oil:English|no|
+171412|Coconut oil:English|no|
+169655|Sugar:English;Cheeni:Hindi;Chakkera:Telugu|no|VEGAN
+169640|Honey:English;Shahad:Hindi|no|
+169910|Mango:English;Mamidi pandu:Telugu;Aam:Hindi|yes|
+171688|Apple:English;Seb:Hindi|yes|
+169097|Orange:English;Santra:Hindi;Kamala pandu:Telugu|yes|
+169926|Papaya:English;Boppayi:Telugu;Papita:Hindi|yes|
+174683|Grapes:English;Draksha:Telugu;Angoor:Hindi|yes|
+173044|Guava:English;Jama pandu:Telugu;Amrood:Hindi|yes|
+167765|Watermelon:English;Tarbuz:Hindi;Puchakaya:Telugu|yes|
+169124|Pineapple:English;Ananas:Hindi|yes|
+169134|Pomegranate:English;Anar:Hindi;Danimma:Telugu|yes|
+171726|Dates:English;Khajoor:Hindi;Kharjuram:Telugu|yes|
+174687|Jackfruit:English;Panasa pandu:Telugu;Kathal:Hindi|yes|
+169086|Lychee:English;Litchi:English|yes|
+173021|Figs:English;Anjeer:Hindi|yes|
+168165|Raisins:English;Kishmish:Hindi|yes|
+167763|Tamarind:English;Chintapandu:Telugu;Imli:Hindi|no|
+167747|Lemon juice:English|no|
+168462|Spinach:English;Palak:Hindi;Palakura:Telugu|no|
+168463|Spinach boiled:English|yes|
+169228|Brinjal:English;Eggplant:English;Vankaya:Telugu;Baingan:Hindi|no|
+169260|Lady's finger:English;Okra:English;Bendakaya:Telugu;Bhindi:Hindi|no|
+170000|Onion:English;Ullipaya:Telugu;Pyaz:Hindi|no|
+170457|Tomato:English;Tamata:Telugu;Tamatar:Hindi|no|
+170026|Potato:English;Aloo:Hindi;Bangala dumpa:Telugu|no|
+170440|Boiled potato:English|yes|
+170393|Carrot:English;Gajar:Hindi|yes|
+170419|Green peas:English;Matar:Hindi;Batani:Telugu|no|
+170420|Green peas boiled:English|yes|
+169986|Cauliflower:English;Gobi:Hindi|no|
+169975|Cabbage:English;Patta gobi:Hindi;Kosu:Telugu|no|
+168409|Cucumber:English;Kheera:Hindi;Dosakaya:Telugu|yes|
+168448|Pumpkin:English;Kaddu:Hindi;Gummadikaya:Telugu|no|
+168414|Ridge gourd:English;Beerakaya:Telugu;Turai:Hindi|no|
+169145|Beetroot:English;Chukandar:Hindi|no|
+169276|Radish:English;Mooli:Hindi;Mullangi:Telugu|no|
+169961|French beans:English;Green beans:English|no|
+170497|Green chilli:English;Hari mirch:Hindi;Pachi mirapakaya:Telugu|no|
+169997|Coriander leaves:English;Kothimeera:Telugu;Dhaniya:Hindi|no|
+169230|Garlic:English;Lahsun:Hindi;Vellulli:Telugu|no|
+169231|Ginger:English;Adrak:Hindi;Allam:Telugu|no|
+168484|Sweet potato:English;Shakarkandi:Hindi;Chilagada dumpa:Telugu|yes|
+169251|Mushroom:English|no|
+168170|Roselle:English|no|
+172688|Brown bread:English;Whole wheat bread:English|no|
+174924|White bread:English;Bread:English|no|
+173227|Black tea:English|no|
+171890|Black coffee:English;Coffee:English|no|
+169098|Orange juice:English|no|
+172446|Soy milk:English;Soymilk:English|yes|
+169737|Pasta:English|no|

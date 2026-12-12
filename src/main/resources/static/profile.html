@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - NutriTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="dashboard.html">NutriTrack</a>
+    <div class="links" id="navLinks">
+        <a href="dashboard.html" id="dashboardLink">Dashboard</a>
+        <a href="add-food.html" id="addFoodLink">Add Food</a>
+        <button type="button" id="logoutButton">Logout</button>
+    </div>
+</nav>
+
+<div class="container" style="max-width: 700px;">
+    <h1 id="pageTitle">My Profile</h1>
+    <div id="welcomeNote" class="message info hidden">
+        Welcome! Please fill in your details so NutriTrack can calculate your daily targets.
+    </div>
+    <div id="message" class="hidden"></div>
+    <p id="loading" class="loading">Loading your profile...</p>
+
+    <form id="profileForm" class="card hidden" novalidate>
+        <label for="name">Full name</label>
+        <input type="text" id="name" maxlength="100" required>
+
+        <div class="form-row">
+            <div>
+                <label for="age">Age (years)</label>
+                <input type="number" id="age" min="18" max="80" required>
+                <div class="hint">18 to 80 years</div>
+            </div>
+            <div>
+                <label for="gender">Sex (used in the BMR formula)</label>
+                <select id="gender" required>
+                    <option value="">-- Select --</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div>
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" min="120" max="230" step="0.1" required>
+            </div>
+            <div>
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" min="30" max="250" step="0.1" required>
+            </div>
+        </div>
+
+        <label for="activityLevel">Activity level</label>
+        <select id="activityLevel" required>
+            <option value="">-- Select --</option>
+            <option value="SEDENTARY">Sedentary - little or no exercise, desk job</option>
+            <option value="LIGHTLY_ACTIVE">Lightly active - light exercise 1-3 days a week</option>
+            <option value="MODERATELY_ACTIVE">Moderately active - exercise 3-5 days a week</option>
+            <option value="VERY_ACTIVE">Very active - hard exercise 6-7 days a week</option>
+            <option value="EXTRA_ACTIVE">Extra active - very hard exercise or a physical job</option>
+        </select>
+
+        <label for="fitnessGoal">Fitness goal</label>
+        <select id="fitnessGoal" required>
+            <option value="">-- Select --</option>
+            <option value="WEIGHT_LOSS">Weight Loss (TDEE - 400 kcal)</option>
+            <option value="MAINTAIN">Maintain Weight (TDEE)</option>
+            <option value="LEAN_BULK">Lean Bulk (TDEE + 250 kcal)</option>
+            <option value="BULK">Bulk (TDEE + 500 kcal)</option>
+        </select>
+
+        <label for="dietaryPreference">Dietary preference</label>
+        <select id="dietaryPreference" required>
+            <option value="">-- Select --</option>
+            <option value="VEGETARIAN">Vegetarian (no meat, fish or eggs)</option>
+            <option value="EGGETARIAN">Eggetarian (vegetarian + eggs)</option>
+            <option value="NON_VEGETARIAN">Non-vegetarian</option>
+            <option value="VEGAN">Vegan (no animal products)</option>
+        </select>
+        <div class="hint">Used for food recommendations. It is not a guarantee against allergies.</div>
+
+        <button type="submit" class="btn" id="saveButton">Save profile</button>
+    </form>
+
+    <div id="results" class="card hidden">
+        <h2 style="margin-top: 0;">Your calculated values</h2>
+        <table class="nutrition-table">
+            <tr><td>BMI</td><td id="resBmi"></td></tr>
+            <tr><td>BMR (energy used at rest)</td><td id="resBmr"></td></tr>
+            <tr><td>TDEE (energy used per day)</td><td id="resTdee"></td></tr>
+            <tr><td>Daily calorie target</td><td id="resCalories"></td></tr>
+            <tr><td>Protein target</td><td id="resProtein"></td></tr>
+            <tr><td>Fat target</td><td id="resFat"></td></tr>
+            <tr><td>Carbohydrate target</td><td id="resCarbs"></td></tr>
+        </table>
+        <div id="resWarning" class="hidden"></div>
+        <p class="small">BMI is only a general reference. It does not measure body fat or overall health.</p>
+        <a class="btn" href="dashboard.html">Go to dashboard</a>
+    </div>
+
+    <div class="message info">
+        <strong>Disclaimer:</strong> These targets are estimates for healthy adults, calculated with standard
+        formulas (Mifflin-St Jeor). They are not a medical prescription. Please consult a doctor or dietitian
+        for medical conditions, pregnancy or breastfeeding.
+    </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>
