@@ -3,6 +3,7 @@
 target/
 local.properties
 .env
+.env.*
 *.log
 *.zip
 backups/
